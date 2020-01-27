@@ -1,0 +1,15 @@
+# Genome preparations
+If you have already prepared it, skip this step. To prepare reference genome, go to [NCBI Genome database](https://www.ncbi.nlm.nih.gov/genome) and click [genome](ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.gz) after words "Download sequences in FASTA format for". Save the archive and unzip it. Then, go to the bottom of the page and open one by one links to genome chromosomes (NC_004354.4, NT_033779.5, NT_033778.4 etc.). On the opened pages (e.g. https://www.ncbi.nlm.nih.gov/nuccore/NC_004354.4 should be opened) at the right menu "Customize view" choose "Customize" and then "Show sequence". Press "Update view". At the top of the page click "Send to:" -> File -> "Create File". Each GenBank-file should be named as this chromosome is called in the reference genome FASTA-file or as it is ordered in the reference FASTA-file. For example, for the D. melanogaster chromosome X GenBank-file can be named as NC_004354.4 or as 1.gb. **BUT!** for this organism it's better to use names of chromosome, because other chromosomes are written in the reference genome FASTA-file not as 2nd, 3rd, 4th etc. 
+Finally, you should have a directory with the following files:
+1. GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna - FASTA-file with reference genome
+1. NC_004353.4.gb - chrX
+1. NT_033779.5.gb - chr2L
+1. NT_033778.4.gb - chr2R
+1. NT_037436.4.gb - chr3L
+1. NC_004353.4.gb - chr4
+1. NT_033777.3.gb - chr3R
+1. NC_024512.1.gb - chrY
+1. NC_024511.2.gb - chrMT
+# Extraction of genome regions
+We chose four genes four genes associated with eye color mutations: chocolate (VhaAC39-1), maroon (Vps16A), mahogany (CG12207), and red Malpighian tubules (CG13646). List of genes was taken from Paaqua Grant et al. 2016.
+To create NGS-panel, go to "Extract regions" of GUI. Fill names of genes into the 1st column of the left table. To add new row, press "Add gene". After that, choose the directory where GenBank-files of the reference genome were saved. Choose reference genome FASTA-file and file for output. Press "Extract regions". "Starting extraction of genome regions..." should be shown. Wait until "NGS-PrimerPlex finished!" will be shown. File with extracted regions will be in the chosen directory.
