@@ -28,4 +28,4 @@ Most likely, it will show the message that for 3 regions primers could not be de
 
 Now, for 1 region primers could not be designed. Logging also shows sequence for such region. We can see that this region has a high GC-content. So, go back to "Settings" and change maximal primer length from 32 to 35. Go again to "Design primers". Draft-file was automatically updated after the last run. So, press "Start".
 
-And now the program goes through this step! Next steps will take about 1 hour more.
+And now the program goes through this step! Next steps will take about 30 minutes more. After that you will probably get 13 to 24 primer pairs that could not be distributed to 3 multiplex reactions. This values is quite high, so it's simpler to increase number of multiplexes by one. Open file with regions and replace 1,2,3 to 1,2,3,4. When all primers are checked for non-target hybridization, we can change file with draft list of primers from all primers to file with "after_specificity.xls" in the file name. Start primer design again.
