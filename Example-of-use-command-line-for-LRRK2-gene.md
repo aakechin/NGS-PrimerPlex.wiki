@@ -29,4 +29,4 @@ python3 NGS_primerplex.py \
 -th <number of threads that you computer allows using>
 ```
 
-Initial primer design will take some time (upto 1 hour).
+Initial primer design will take some time (1-3 hours).
