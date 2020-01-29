@@ -3,10 +3,10 @@ LRRK2 gene includes 51 coding exons (7784 bp including two intron nucleotides ne
 
 ```
 python3 getGeneRegions.py \
--glf <path to the created file> \
+-glf LRRK2.txt \
 -ref <path to the directory with reference genome GenBank-files> \
 -wgref <path to the reference genome FASTA-file> \
--rf <path to file for output with extracted regions>
+-rf LRRK2.regions.csv
 ```
 
 Open the output file in Microsoft Excel (or other similar programs) and change number of multiplexes for each region in 5th column from 1 to necessary number of multiplex reactions. This number can be estimated from the following facts: (1) total number of primer pairs (about 50-70 primer pairs can be joined together); (2) how many overlapping regions (overlapped primer pairs can not be joined); (3) size of amplicons (larger amplicons - less overlappings). Initially, we tried to sort primer pairs to 3 multiplex reactions, so change 1 in the 5th column from 1 to "1,2,3" (without quotes) and save it.
@@ -16,10 +16,10 @@ Default settings are for DNA samples from formalin-fixed paraffin-embedded (FFPE
 
 ```
 python3 NGS_primerplex.py \
--regions <path to file created at the previous step> \
+-regions LRRK2.regions.csv \
 -ref <path to reference genome FASTA-file> \
--ad1 <adapter sequence for left primers> \
--ad2 <adapter sequence for right primers> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
 -minampllen 130 \
 -optampllen 150 \
 -maxampllen 150 \
@@ -30,4 +30,86 @@ python3 NGS_primerplex.py \
 -primernum1 5
 ```
 
-Initial primer design will take some time (1-3 hours).
+Initial primer design will take about 1-3 hours. When it finished, you likely got that for 241 regions no primers could be designed. So, we need to use less strict parameters, e.g. we can increase maximal length of primers. Now it is 28 nucleotides, try to increase it to 35, and start design again with choosing draft primers (primers that program could design):
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 5 \
+-maxprimerlen 35 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers.xls
+```
+After 10 minutes, you likely got that for 24 regions primers couldn't be designed. Try to increase maximal primer melt from 68 to 72 and minimal primer GC-content from 20 to 15. Note, that you don't have to change draft-file because it is updated automatically:
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 5 \
+-maxprimerlen 35 \
+-maxprimermelt 70 \
+-minprimergc 15 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers.xls
+```
+After 1 minute you probably got that for 18 regions primers couldn't be designed. Then we can try to make less strict parameters for secondary structures for one primer pair (for dimers without hybridized 3'-end from 35 to 40, for hairpins from 40 to 45):
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 5 \
+-maxprimerlen 35 \
+-maxprimermelt 70 \
+-minprimergc 15 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers.xls \
+-maxprimercomplanyth 40 \
+-maxprimerhairpinth 45
+```
+After 1 minute more we got only 3 regions without primers. We can try to decrease minimal primer melting temperature from 60 to 59:
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 5 \
+-maxprimerlen 35 \
+-maxprimermelt 70 \
+-minprimergc 15 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers.xls \
+-maxprimercomplanyth 40 \
+-maxprimerhairpinth 45 \
+-minprimermelt 59
+```
