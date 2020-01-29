@@ -113,3 +113,60 @@ python3 NGS_primerplex.py \
 -maxprimerhairpinth 45 \
 -minprimermelt 59
 ```
+Now program goes through this step. But after checking for covering SNPs we get some regions for which all primers were removed due to overlapping with SNP. So, we need to change draft-file to file after SNPs and increase number of primer pairs designed for 1 locus (-primernum1). This will make NGS-PrimerPlex to design more primers from which maybe we will be able to separate primers not covering SNPs. Now we can return our strict parameters to default:
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 100 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers_after_SNPs.xls
+```
+For 29 regions primers couldn't be designed. Returning less strict parameters...
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 100 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers_after_SNPs.xls
+-maxprimerlen 35 \
+-maxprimermelt 70 \
+-minprimergc 15
+```
+Now, for 36 regions no primers left after filtering by SNPs (versus 154 previously). So, increase -primernum1 (e.g. to 200) and start again:
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 200 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers_after_SNPs.xls
+-maxprimerlen 35 \
+-maxprimermelt 70 \
+-minprimergc 15
+```
