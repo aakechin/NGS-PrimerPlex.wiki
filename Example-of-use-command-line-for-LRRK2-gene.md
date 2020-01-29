@@ -170,3 +170,4 @@ python3 NGS_primerplex.py \
 -maxprimermelt 70 \
 -minprimergc 15
 ```
+By such subsequent changing number of primer pairs for 1 locus (I changed 300 and then 400), we got 4 and 
