@@ -12,7 +12,7 @@ python3 getGeneRegions.py \
 Open the output file in Microsoft Excel (or other similar programs) and change number of multiplexes for each region in 5th column from 1 to necessary number of multiplex reactions. This number can be estimated from the following facts: (1) total number of primer pairs (about 50-70 primer pairs can be joined together); (2) how many overlapping regions (overlapped primer pairs can not be joined); (3) size of amplicons (larger amplicons - less overlappings). Initially, we tried to sort primer pairs to 3 multiplex reactions, so change 1 in the 5th column from 1 to "1,2,3" (without quotes) and save it.
 
 # Running primer design
-Default settings are for DNA samples from formalin-fixed paraffin-embedded (FFPE) tissue specimens. To study germline mutations, like in this case, we can use amplicons of about 150 bp. So, we will use Minimal amplicon length as 130 bp, optimal and maximal - as 150 bp. Also, you can decrease number of primer pairs designed for 1 locus (-primernum1) to 5 (then the process will be faster). We can leave other values by default. So, the command will be the following:
+Default settings are for DNA samples from formalin-fixed paraffin-embedded (FFPE) tissue specimens. To study germline mutations, like in this case, we can use amplicons of about 150 bp. So, we will use Minimal amplicon length as 130 bp, optimal and maximal - as 150 bp. Also, you can decrease number of primer pairs designed for 1 locus (-primernum1) to 5 (then the process will be faster) and set number of nucleotides from 3'-end to check for overlapping with SNP (-nucs) to 10. We can leave other values by default. So, the command will be the following:
 
 ```
 python3 NGS_primerplex.py \
@@ -25,6 +25,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 5
@@ -42,6 +43,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 5 \
@@ -60,6 +62,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 5 \
@@ -80,6 +83,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 5 \
@@ -102,6 +106,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 5 \
@@ -125,6 +130,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 100 \
@@ -142,6 +148,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 100 \
@@ -162,6 +169,7 @@ python3 NGS_primerplex.py \
 -maxampllen 150 \
 -blast \
 -snps \
+-nucs 10 \
 -dbsnp <path to VCF-file with SNPs> \
 -th <number of threads that you computer allows using> \
 -primernum1 200 \
@@ -170,4 +178,4 @@ python3 NGS_primerplex.py \
 -maxprimermelt 70 \
 -minprimergc 15
 ```
-By such subsequent changing number of primer pairs for 1 locus (I changed 300 and then 400), we got 4 and 
+By such subsequent changing number of primer pairs for 1 locus (e.g. 300 and then 400) and choosing less strict parameters (if it is necessary), we got this step completed. But during combining different primer pairs to combinations we got new error: "Too low value of maximal overlap (-maxoverlap) or of initially designed primers (-primernum): 50 and 200. Try to increase one of them". This means that some neighboring amplicons overlap with each other more than value defined (more than 50). We can try to increase it to e.g. 100 and run again.
