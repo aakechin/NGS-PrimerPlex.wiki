@@ -179,3 +179,27 @@ python3 NGS_primerplex.py \
 -minprimergc 15
 ```
 By such subsequent changing number of primer pairs for 1 locus (e.g. 300 and then 400) and choosing less strict parameters (if it is necessary), we got this step completed. But during combining different primer pairs to combinations we got new error: "Too low value of maximal overlap (-maxoverlap) or of initially designed primers (-primernum): 50 and 200. Try to increase one of them". This means that some neighboring amplicons overlap with each other more than value defined (more than 50). We can try to increase it to e.g. 100 and run again.
+
+After that, we got that some primer pairs (13-16) couldn't be sorted to any of multiplex reactions. In this case, when so many primer pairs are unsorted, we can increase number of primer pools or use less strict parameters while checking primers for interactions and non-target product formation (-minmultdimerdg1 and -minmultdimerdg2). First, we will try to decrease minimal acceptable value of free energy of primer dimer formation without hybridized 3'-end (-minmultdimerdg2) from -10 to -12:
+```
+python3 NGS_primerplex.py \
+-regions LRRK2.regions.csv \
+-ref <path to reference genome FASTA-file> \
+-ad1 cgaccacgctcttgaagca \
+-ad2 gggttccctaagggttgga \
+-minampllen 130 \
+-optampllen 150 \
+-maxampllen 150 \
+-blast \
+-snps \
+-nucs 10 \
+-dbsnp <path to VCF-file with SNPs> \
+-th <number of threads that you computer allows using> \
+-primernum1 200 \
+-draft LRRK2.regions_NGS_primerplex_all_draft_primers_after_SNPs.xls
+-maxprimerlen 35 \
+-maxprimermelt 70 \
+-minprimergc 15 \
+-maxoverlap 100 \
+-minmultdimerdg2 -12
+```
