@@ -1,1 +1,2 @@
-## This is a detailed description of the NGS-PrimerPlex use without GUI and docker image. First, you need to download NGS-PrimerPlex github files.
+### This is a detailed description of the NGS-PrimerPlex installation in Windows for use with GUI. First, you need to install Docker:
+For windows 10 users, follow the instructions from [this page](https://docs.docker.com/install/). This description is for Windows 7 users but for Windows 10 users installation steps are easier.
