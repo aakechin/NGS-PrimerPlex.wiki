@@ -1,4 +1,4 @@
-## This is a detailed description of the NGS-PrimerPlex use without GUI and docker image. First, you need to download NGS-PrimerPlex github files.
+## This is a detailed description of the NGS-PrimerPlex installation without GUI and docker image. First, you need to download NGS-PrimerPlex github files.
 ![image](https://user-images.githubusercontent.com/14273556/91248710-77809600-e77f-11ea-85ae-4c08d299516c.png)
 ## Save it to a desired folder and unzip. You will get the folder NGS-PrimerPlex-master. Next steps you will need to do in the command-line (terminal in linux).
 ![Terminal](https://user-images.githubusercontent.com/14273556/91249330-dd215200-e780-11ea-849c-96aa81d6e7ce.png)
